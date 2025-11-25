@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "691696876441",
+    "project_id": "streamplayer-ccce3",
+    "storage_bucket": "streamplayer-ccce3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:691696876441:android:4acc9d769fb9d7955bf108",
+        "android_client_info": {
+          "package_name": "com.streamplayer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDoeXYzOYOtPLK_8vOK_LepUSS8xRfjHU8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

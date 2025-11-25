@@ -1,0 +1,82 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.streamplayer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.streamplayer"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false   // ✅ correct line
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    // 🔥 Firebase Platform
+    implementation platform("com.google.firebase:firebase-bom:33.2.0")
+    implementation "com.google.firebase:firebase-config-ktx"
+    implementation "com.google.firebase:firebase-analytics-ktx"
+    implementation "com.google.firebase:firebase-common-ktx"
+    implementation 'com.google.firebase:firebase-config:22.0.0'
+    implementation 'com.google.firebase:firebase-analytics:22.0.0'
+
+
+
+    // 🌐 Networking + JSON
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
+    implementation "org.json:json:20231013"
+
+    // 🎥 ExoPlayer
+    implementation "androidx.media3:media3-exoplayer:1.8.0"
+    implementation "androidx.media3:media3-ui:1.8.0"
+
+    // 🧭 Navigation + UI
+    implementation "androidx.navigation:navigation-fragment-ktx:2.8.3"
+    implementation "androidx.navigation:navigation-ui-ktx:2.8.3"
+    implementation "com.google.android.material:material:1.12.0"
+
+    // ⚙️ Permissions helper
+    implementation "com.karumi:dexter:6.2.3"
+
+    // 🧩 AndroidX base
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.constraintlayout:constraintlayout:2.2.0"
+
+    // ✅ --- Unit Testing (Fixes the errors) ---
+    testImplementation "junit:junit:4.13.2"
+
+    // ✅ --- Android Instrumented Testing ---
+    androidTestImplementation "androidx.test.ext:junit:1.1.5"
+    androidTestImplementation "androidx.test.espresso:espresso-core:3.5.1"
+}

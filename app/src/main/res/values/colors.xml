@@ -1,0 +1,22 @@
+<resources>
+    <color name="accent_red">#FF5252</color>
+    <color name="accent_purple">#9C27B0</color>
+    <color name="accent_blue">#2196F3</color>
+    <color name="accent_black">#000000</color>
+    <color name="teal_700">#018786</color>
+    <color name="purple_500">#6200EE</color>
+
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_700">#3700B3</color>
+
+    <color name="teal_200">#03DAC5</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Optional dynamic tones -->
+    <color name="red_accent">#D32F2F</color>
+    <color name="blue_accent">#1976D2</color>
+    <color name="gray_dark">#121212</color>
+    <color name="gray_light">#E0E0E0</color>
+</resources>

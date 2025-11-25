@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/streamFragment">
+
+    <fragment
+        android:id="@+id/streamFragment"
+        android:name="com.streamplayer.ui.StreamFragment"
+        android:label="Stream" />
+
+    <fragment
+        android:id="@+id/videoFragment"
+        android:name="com.streamplayer.ui.VideoFragment"
+        android:label="Video" />
+
+    <fragment
+        android:id="@+id/audioFragment"
+        android:name="com.streamplayer.ui.AudioFragment"
+        android:label="Audio" />
+
+    <fragment
+        android:id="@+id/equalizerFragment"
+        android:name="com.streamplayer.ui.EqualizerFragment"
+        android:label="Equalizer" />
+
+</navigation>
