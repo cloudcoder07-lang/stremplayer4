@@ -1,17 +1,44 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.streamplayer">
 
-    <!-- ✅ Add this line -->
+    <!-- App permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <!-- WRITE_SETTINGS is a special permission — you must request the user to grant it via Settings.ACTION_MANAGE_WRITE_SETTINGS -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
+    <!-- For Android <=32 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- For Android 33+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Keep device awake while needed -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Required for starting foreground services -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Optional (Android 13+) if you show notifications and want runtime consent -->
+    <!-- <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> -->
 
     <application
-        android:allowBackup="true"
         android:name=".App"
+        android:allowBackup="true"
         android:label="StreamPlayer"
+        android:usesCleartextTraffic="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.StreamPlayer"
         android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- Media playback service (runs as foreground service) -->
+        <service
+            android:name=".ui.MediaPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -22,6 +49,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+    </application>
 </manifest>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bigger neumorphic circular button (70dp) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <solid android:color="#1E1E1E"/>
+
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#2A2A2A"
+        android:centerColor="#1E1E1E"
+        android:endColor="#151515" />
+
+    <size
+        android:width="70dp"
+        android:height="70dp" />
+
+    <corners android:radius="200dp" />
+
+    <stroke
+        android:width="1dp"
+        android:color="#121212" />
+</shape>

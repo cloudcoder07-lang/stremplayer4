@@ -1,13 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/streamContainer"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:orientation="vertical"
+    android:background="#101010"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:context=".ui.StreamFragment">
 
-    <WebView
-        android:id="@+id/webView"
+    <!-- URL Input + Play Button -->
+    <LinearLayout
+        android:id="@+id/topControls"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scrollbars="none" />
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center_vertical">
 
-</FrameLayout>
+        <EditText
+            android:id="@+id/urlInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Enter stream URL"
+            android:background="@drawable/edit_text_bg"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:padding="10dp"
+            android:inputType="textUri" />
+
+        <Button
+            android:id="@+id/btnPlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Play"
+            android:textColor="#FFF"
+            android:backgroundTint="#4A4A4A"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Player Section -->
+    <FrameLayout
+        android:id="@+id/playerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginBottom="6dp">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/playerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000"
+            app:use_controller="true"
+            app:controller_layout_id="@layout/custom_exo_controller"
+            android:keepScreenOn="true" />
+
+        <!-- Fullscreen Button -->
+        <ImageButton
+            android:id="@+id/btnFullscreen"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="10dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_fullscreen"
+            android:tint="#FFFFFF"
+            android:contentDescription="Fullscreen" />
+    </FrameLayout>
+
+    <!-- Volume + Brightness Controls (icons only) -->
+    <LinearLayout
+        android:id="@+id/bottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp">
+
+        <!-- Volume icon + slider -->
+        <ImageView
+            android:id="@+id/iconVolume"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_volume"
+            android:tint="#CCCCCC" />
+
+        <SeekBar
+            android:id="@+id/volumeControl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="16dp" />
+
+        <!-- Brightness icon + slider -->
+        <ImageView
+            android:id="@+id/iconBrightness"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_brightness"
+            android:tint="#CCCCCC" />
+
+        <SeekBar
+            android:id="@+id/brightnessControl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <!-- Playlist -->
+    <ListView
+        android:id="@+id/playlistView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="#444"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>

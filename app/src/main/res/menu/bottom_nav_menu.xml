@@ -16,9 +16,4 @@
         android:icon="@android:drawable/ic_menu_sort_by_size"
         android:title="Audio" />
 
-    <item
-        android:id="@+id/equalizerFragment"
-        android:icon="@android:drawable/ic_menu_manage"
-        android:title="Equalizer" />
-
 </menu>

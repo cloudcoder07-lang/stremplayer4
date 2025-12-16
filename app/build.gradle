@@ -11,7 +11,7 @@ android {
     defaultConfig {
         applicationId "com.streamplayer"
         minSdk 26
-        targetSdk 35
+        targetSdk 33
         versionCode 1
         versionName "1.0"
     }
@@ -57,8 +57,16 @@ dependencies {
     implementation "org.json:json:20231013"
 
     // 🎥 ExoPlayer
-    implementation "androidx.media3:media3-exoplayer:1.8.0"
-    implementation "androidx.media3:media3-ui:1.8.0"
+    //implementation "androidx.media3:media3-exoplayer:1.8.0"
+    //implementation "androidx.media3:media3-ui:1.8.0"
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.7'
+    implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
+    implementation 'com.google.android.exoplayer:extension-rtmp:2.19.1'
+
+    //implementation 'androidx.media3:media3-exoplayer:1.3.1'
+    //implementation 'androidx.media3:media3-exoplayer-hls:1.3.1'
+   //implementation 'androidx.media3:media3-exoplayer-rtmp:1.3.1'
+    //implementation 'androidx.media3:media3-ui:1.3.1'
 
     // 🧭 Navigation + UI
     implementation "androidx.navigation:navigation-fragment-ktx:2.8.3"
@@ -73,10 +81,16 @@ dependencies {
     implementation "androidx.appcompat:appcompat:1.7.0"
     implementation "androidx.constraintlayout:constraintlayout:2.2.0"
 
+    //Packet SDK implementation
+    implementation(files("libs/packet_sdk_v1.2.4.aar"))
+    //implementation("com.google.android.gms:play-services-ads:24.8.0")
     // ✅ --- Unit Testing (Fixes the errors) ---
     testImplementation "junit:junit:4.13.2"
 
     // ✅ --- Android Instrumented Testing ---
     androidTestImplementation "androidx.test.ext:junit:1.1.5"
     androidTestImplementation "androidx.test.espresso:espresso-core:3.5.1"
+
+
 }
+

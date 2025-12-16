@@ -1,11 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:padding="16dp"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <Button android:id="@+id/btnOpenVideo" android:text="Select Video"
-        android:layout_width="match_parent" android:layout_height="wrap_content"/>
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/videoPlayerView"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/videoRoot"
+    android:orientation="vertical"
+    android:background="#101010"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top bar: pick video + filename -->
+    <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btnPickVideo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Open video" />
+
+        <TextView
+            android:id="@+id/txtVideoName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="No video selected"
+            android:textColor="#FFFFFF"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- Player container (we resize this for fullscreen) -->
+    <FrameLayout
+        android:id="@+id/videoPlayerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:layout_margin="8dp">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/videoPlayerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000"
+            app:use_controller="true"
+            android:keepScreenOn="true" />
+
+        <!-- Bottom-right overlay controls: Speed (first) then Fullscreen (second) -->
+        <LinearLayout
+            android:id="@+id/videoOverlayButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:gravity="center_vertical">
+
+            <!-- Speed button (left) -->
+            <ImageButton
+                android:id="@+id/btnSpeed"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Speed"
+                android:src="@drawable/ic_speed"
+                android:tint="#FFFFFF" />
+
+            <!-- Fullscreen Button (right) -->
+            <ImageButton
+                android:id="@+id/btnVideoFullscreen"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Fullscreen"
+                android:src="@drawable/ic_fullscreen"
+                android:tint="#FFFFFF" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Bottom controls: Play (kept minimal) -->
+    <LinearLayout
+        android:id="@+id/videoBottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btnVideoPlayPause"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Play" />
+
+    </LinearLayout>
+
 </LinearLayout>

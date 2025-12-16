@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small neumorphic circular button (52dp) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- base color -->
+    <solid android:color="#1A1A1A"/>
+
+    <!-- subtle radial/vertical gradient to simulate light -->
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#262626"
+        android:centerColor="#1A1A1A"
+        android:endColor="#121212" />
+
+    <size
+        android:width="52dp"
+        android:height="52dp" />
+
+    <corners android:radius="100dp" />
+
+    <!-- optional stroke to lift it more -->
+    <stroke
+        android:width="1dp"
+        android:color="#121212" />
+</shape>

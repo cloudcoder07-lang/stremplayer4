@@ -1,8 +1,162 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:padding="16dp"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/audioPlayerView"
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/audioRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111111">
+
+    <!-- FULL-SCREEN GESTURE AREA (ON TOP) -->
+    <!-- NOTE: margins reserve space so top bar and bottom controls receive touches -->
+    <FrameLayout
+        android:id="@+id/audioGestureArea"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:layout_marginTop="72dp"
+        android:layout_marginBottom="120dp"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- MAIN CONTENT LAYOUT (visually above the gesture area) -->
+    <!-- placed after gestureArea so it's drawn above; but gestureArea margins leave top & bottom controls accessible -->
+    <LinearLayout
+        android:id="@+id/audioContent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- TOP BAR -->
+        <LinearLayout
+            android:id="@+id/audioTopBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnOpenAudio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Open Audio" />
+
+            <TextView
+                android:id="@+id/txtAudioName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="No audio selected"
+                android:textColor="#FFFFFF"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <!-- ALBUM ART -->
+        <ImageView
+            android:id="@+id/audioArtwork"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/artwork_circle_bg"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_music_placeholder" />
+
+        <!-- TITLE + ARTIST -->
+        <TextView
+            android:id="@+id/audioTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_gravity="center"
+            android:text="Audio Title"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/audioArtist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Artist"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp" />
+
+        <!-- PROGRESS BAR -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                android:id="@+id/audioCurrentTime"
+                android:text="0:00"
+                android:textColor="#AAAAAA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <SeekBar
+                android:id="@+id/audioSeekBar"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/audioTotalTime"
+                android:text="0:00"
+                android:textColor="#AAAAAA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- filler so content doesn't overlap bottom controls -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="16dp" />
+
+        <!-- CONTROL BUTTONS (kept at bottom inside content so marginBottom above prevents gesture area covering these) -->
+        <LinearLayout
+            android:id="@+id/audioButtonRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="25dp">
+
+            <ImageButton
+                android:id="@+id/btnAudioLoop"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/neu_button"
+                android:src="@drawable/ic_loop"
+                android:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/btnAudioPlayPause"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginHorizontal="16dp"
+                android:background="@drawable/neu_button_big"
+                android:src="@drawable/ic_play"
+                android:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/btnAudioSpeed"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/neu_button"
+                android:src="@drawable/ic_speed"
+                android:tint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- keep a bit of bottom padding so controls are reachable above any nav bar -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="32dp" />
+
+    </LinearLayout>
+
+</FrameLayout>
